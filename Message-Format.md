@@ -51,3 +51,28 @@ Each command is a comma delimited array with the first element being the command
 
 ####SYSTEM_RESET####
 * command[0]: 255
+
+##Report Messages##
+
+Report messages come in a | delimited array and each element in the array is a separate command.
+
+Each command is a comma delimited array with the first element being the command type. Valid command types for Report are:
+
+* 0x76 (118): I2C_REQUEST
+* 0xC0 (192): REPORT_ANALOG
+* 0xD0 (208): REPORT_DIGITAL
+
+####I2C_REQUEST####
+* command[0]: 118
+* command[1]: 7-bit I2C Address 
+* command[2]: Subcommand
+* command[3]: Register
+* command[4]: Length
+
+####REPORT_ANALOG####
+* command[0]: 192
+* command[1]: pin
+
+####REPORT_DIGITAL####
+* command[0]: 208
+* command[1]: pin
